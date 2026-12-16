@@ -1,14 +1,18 @@
+"""One excuse for being late, every word of it defensible."""
+
 import os
 
-LINE = "Sorry I'm late: I took the shortcut, which is how I found out it isn't one."
+# The route was shorter on the map. The map was optimistic.
+EXCUSE = "Sorry I'm late: I took the shortcut, which is how I found out it isn't one."
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    print(LINE)
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(EXCUSE + "\n")
+    print(EXCUSE)
 
 
 if __name__ == "__main__":
